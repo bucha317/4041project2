@@ -1,4 +1,4 @@
-public class Book implements Comparable{
+public class Book implements Comparable<Book>{
 
   private String name;
   private String author;
@@ -42,26 +42,25 @@ public class Book implements Comparable{
 
   @Override
   public String toString() {
-    return name + ", by " + author;
+    return name + ", by " + author + ", Height: " + height;
   }
 
   @Override
-  public int compareTo(Object o) {
+  public int compareTo(Book o) {
     try{
-      Book obj = (Book) o;
-      int authorComparison = author.compareTo(obj.getAuthor());
+      int authorComparison = author.compareTo(o.getAuthor());
       if(authorComparison != 0) {
         return authorComparison;
       }
-      int nameComparison = name.compareTo(obj.getName());
+      int nameComparison = name.compareTo(o.getName());
       if(nameComparison != 0) {
         return authorComparison;
       }
-      if(height - obj.getHeight() != 0) {
-        return height - obj.getHeight();
+      if(height - o.getHeight() != 0) {
+        return height - o.getHeight();
       }
-      if(width - obj.width != 0) {
-        return width - obj.width;
+      if(width - o.width != 0) {
+        return width - o.width;
       }
       return 0;
     } catch (ClassCastException e) {
@@ -70,4 +69,5 @@ public class Book implements Comparable{
       throw new NullPointerException();
     }
   }
+
 }
