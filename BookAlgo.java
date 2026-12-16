@@ -20,11 +20,11 @@ public class BookAlgo {
   static void main() {
     List<Book> books = new ArrayList<Book>(5);
     books.add(new Book("1", "a", 1,1));
-    books.add(new Book("2", "a", 1,5));
-    books.add(new Book("3", "a", 1,1));
-    books.add(new Book("1", "b", 1,1));
-    books.add(new Book("2", "b", 1,1));
-    new BookAlgo(books, 5);
+    books.add(new Book("2", "a", 3,1));
+    books.add(new Book("3", "a", 4,1));
+    books.add(new Book("4", "b", 1,1));
+//    books.add(new Book("2", "b", 1,1));
+    new BookAlgo(books, 2);
   }
 
   private void removeNotValidBooks(List<Book> books, int shelfWidth) {
@@ -61,13 +61,16 @@ public class BookAlgo {
     Book curBook = books.get(bookNum++);
     int widthRemaining = shelfWidth - curBook.getWidth();
     int booksPlaced = 0;
-    int height = curBook.getHeight() + solveCell(numBooksAfter-(++booksPlaced));
+    int height = curBook.getHeight() + solveCell(numBooksAfter - (++booksPlaced));
+    int maxBookHeight = curBook.getHeight();
     while(booksPlaced <= numBooksAfter && widthRemaining > 0) {
       curBook = books.get(bookNum++);
       widthRemaining -= curBook.getWidth();
-      if(widthRemaining > 0) { //
-        height = Math.min(height,
-            curBook.getHeight() + solveCell(numBooksAfter - (++booksPlaced)));
+      if(widthRemaining >= 0) { // Don't place book if no space
+        maxBookHeight = Math.max(maxBookHeight, curBook.getHeight());
+        int remainHeight = solveCell(numBooksAfter - (++booksPlaced));
+        int heightIfPlaceThisBook = maxBookHeight + remainHeight;
+        height = Math.min(height, heightIfPlaceThisBook);
       }
     }
     subProblemMatrix[numBooksAfter] = height;
