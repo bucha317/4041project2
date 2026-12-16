@@ -24,7 +24,7 @@ public class BookAlgo {
     books.add(new Book("3", "a", 1,1));
     books.add(new Book("1", "b", 1,1));
     books.add(new Book("2", "b", 1,1));
-    new BookAlgo(books, 2);
+    new BookAlgo(books, 5);
   }
 
   private void removeNotValidBooks(List<Book> books, int shelfWidth) {
@@ -64,9 +64,11 @@ public class BookAlgo {
     int height = curBook.getHeight() + solveCell(numBooksAfter-(++booksPlaced));
     while(booksPlaced <= numBooksAfter && widthRemaining > 0) {
       curBook = books.get(bookNum++);
-      height = Math.min(height,
-          curBook.getHeight() + solveCell(numBooksAfter - (++booksPlaced)));
       widthRemaining -= curBook.getWidth();
+      if(widthRemaining > 0) { //
+        height = Math.min(height,
+            curBook.getHeight() + solveCell(numBooksAfter - (++booksPlaced)));
+      }
     }
     subProblemMatrix[numBooksAfter] = height;
     return height;
