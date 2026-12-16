@@ -67,10 +67,9 @@ public class BookAlgo {
       curBook = books.get(bookNum++);
       widthRemaining -= curBook.getWidth();
       if(widthRemaining >= 0) { // Don't place book if no space
-        maxBookHeight = Math.max(maxBookHeight, curBook.getHeight());
-        int remainHeight = solveCell(numBooksAfter - (++booksPlaced));
-        int heightIfPlaceThisBook = maxBookHeight + remainHeight;
-        height = Math.min(height, heightIfPlaceThisBook);
+        maxBookHeight = Math.max(maxBookHeight, curBook.getHeight()); //max height of book on this shelf
+        height = Math.min(height,
+            maxBookHeight + solveCell(numBooksAfter - (++booksPlaced)));
       }
     }
     subProblemMatrix[numBooksAfter] = height;
