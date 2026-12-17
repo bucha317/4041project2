@@ -42,36 +42,21 @@ public class Book implements Comparable<Book>{
 
   @Override
   public String toString() {
-    return name + " by " + author + " Height: " + height;
+    return name + " by " + author;
   }
 
   /**
-   *
+   * Compares this book to another.
    * Note: this class has a natural ordering that is inconsistent with equals.
    * (Only sorts by author name, not anything else)
    *
-   * @param o
-   * @return
+   * @param o the book to compare to
+   * @return a negative integer, zero, or a positive integer as this book is less than, equal to, or greater than the specified book.
    */
   @Override
   public int compareTo(Book o) {
     try{
       return author.compareTo(o.getAuthor());
-//      int authorComparison = author.compareTo(o.getAuthor());
-//      if(authorComparison != 0) {
-//      return authorComparison;
-//      }
-//      int nameComparison = name.compareTo(o.getName());
-//      if(nameComparison != 0) {
-//        return authorComparison;
-//      }
-//      if(height - o.getHeight() != 0) {
-//        return height - o.getHeight();
-//      }
-//      if(width - o.width != 0) {
-//        return width - o.width;
-//      }
-//      return 0;
     } catch (ClassCastException e) {
       throw new ClassCastException();
     } catch (NullPointerException e) {
