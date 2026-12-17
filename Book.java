@@ -45,24 +45,33 @@ public class Book implements Comparable<Book>{
     return name + ", by " + author + ", Height: " + height;
   }
 
+  /**
+   *
+   * Note: this class has a natural ordering that is inconsistent with equals.
+   * (Only sorts by author name, not anything else)
+   *
+   * @param o
+   * @return
+   */
   @Override
   public int compareTo(Book o) {
     try{
-      int authorComparison = author.compareTo(o.getAuthor());
-      if(authorComparison != 0) {
-        return authorComparison;
-      }
-      int nameComparison = name.compareTo(o.getName());
-      if(nameComparison != 0) {
-        return authorComparison;
-      }
-      if(height - o.getHeight() != 0) {
-        return height - o.getHeight();
-      }
-      if(width - o.width != 0) {
-        return width - o.width;
-      }
-      return 0;
+      return author.compareTo(o.getAuthor());
+//      int authorComparison = author.compareTo(o.getAuthor());
+//      if(authorComparison != 0) {
+//      return authorComparison;
+//      }
+//      int nameComparison = name.compareTo(o.getName());
+//      if(nameComparison != 0) {
+//        return authorComparison;
+//      }
+//      if(height - o.getHeight() != 0) {
+//        return height - o.getHeight();
+//      }
+//      if(width - o.width != 0) {
+//        return width - o.width;
+//      }
+//      return 0;
     } catch (ClassCastException e) {
       throw new ClassCastException();
     } catch (NullPointerException e) {

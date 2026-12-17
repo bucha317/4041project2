@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class BookAlgo {
@@ -10,6 +11,7 @@ public class BookAlgo {
   private Bookshelf bookshelf;
 
   public BookAlgo(List<Book> books, int shelfWidth) {
+    Collections.sort(books); //Sorts list of books by author name //TODO maybe make own method that is more complicated and keeps order of author's appearnace?
     this.shelfWidth = shelfWidth;
     this.books = new ArrayList<Book>(books.size());
     unShelvedBooks = new ArrayList<Book>();
@@ -26,10 +28,10 @@ public class BookAlgo {
   static void main() {
     //TODO make a main method elsehwere that makes random books
     List<Book> books = new ArrayList<Book>(5);
-    books.add(new Book("1", "a", 1,1));
-    books.add(new Book("2", "a", 3,1));
-    books.add(new Book("3", "a", 4,2));
-    books.add(new Book("4", "b", 1,1));
+    books.add(new Book("4", "a", 1,1));
+    books.add(new Book("1", "a", 3,1));
+    books.add(new Book("2", "a", 4,1));
+    books.add(new Book("3", "a", 1,1));
     new BookAlgo(books, 2);
   }
 
