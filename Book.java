@@ -64,4 +64,7 @@ public class Book implements Comparable<Book>{
     }
   }
 
+  public String getExtraStringInfo() {
+    return name + " (" + height + "," + width + ") by " + author;
+  }
 }
