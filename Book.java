@@ -42,7 +42,7 @@ public class Book implements Comparable<Book>{
 
   @Override
   public String toString() {
-    return name + ", by " + author + ", Height: " + height;
+    return name + " by " + author + " Height: " + height;
   }
 
   /**
