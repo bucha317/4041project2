@@ -7,7 +7,7 @@ public class Bookshelf {
 
   public Bookshelf() {
     shelves = new ArrayList<>();
-    shelves.add(new ArrayList<>());
+    shelfID = -1; //Need to start by calling nextShelf
   }
 
   public void addBook(Book book) {
