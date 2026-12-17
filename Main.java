@@ -1,5 +1,8 @@
 void main() {
   BookGenerator bookGenerator = new BookGenerator();
   List<Book> books = bookGenerator.makeBooks();
-  new BookAlgo(books, 10, 1);
+  BookAlgo bookAlgo= new BookAlgo(books, 10, 3);
+  bookAlgo.solve();
+  Bookshelf bookshelf = bookAlgo.makeBookshelf();
+  System.out.println(bookshelf);
 }
