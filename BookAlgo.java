@@ -6,6 +6,7 @@ public class BookAlgo {
   private List<Book> unShelvedBooks;
   private int[] subProblemMatrix;
   private int shelfWidth;
+  private Bookshelf bookshelf;
 
   public BookAlgo(List<Book> books, int shelfWidth) {
     this.shelfWidth = shelfWidth;
@@ -14,17 +15,22 @@ public class BookAlgo {
 
     removeNotValidBooks(books, shelfWidth);
     subProblemMatrix = new int[this.books.size()];
-    System.out.println(solve());
+    subProblemMatrix = new int[this.books.size()];
+    int heightUsed = solve();
+    System.out.println(heightUsed);
+    bookshelf = makeBookshelf(heightUsed);
   }
 
   static void main() {
+    //TODO make a main method elsehwere that makes random books
     List<Book> books = new ArrayList<Book>(5);
     books.add(new Book("1", "a", 1,1));
     books.add(new Book("2", "a", 3,1));
+    books.add(new Book("4", "b", 1,1));
     books.add(new Book("3", "a", 4,1));
     books.add(new Book("4", "b", 1,1));
 //    books.add(new Book("2", "b", 1,1));
-    new BookAlgo(books, 2);
+    new BookAlgo(books, 3);
   }
 
   private void removeNotValidBooks(List<Book> books, int shelfWidth) {
@@ -50,6 +56,7 @@ public class BookAlgo {
     return subProblemMatrix[subProblemMatrix.length-1];
   }
 
+  //TODO add author stuff
   private int solveCell(int numBooksAfter) {
     if(numBooksAfter < 0) { //base case
       return 0;
@@ -74,5 +81,25 @@ public class BookAlgo {
     }
     subProblemMatrix[numBooksAfter] = height;
     return height;
+  }
+
+  public Bookshelf makeBookshelf(int heightUsed) {
+    Bookshelf bookshelf = new Bookshelf();
+    String temp = ""; //TODO delete debug string
+    int curHeight = heightUsed;
+    for (int i = 0; i < subProblemMatrix.length; i++) {
+       if (curHeight == subProblemMatrix[subProblemMatrix.length - i - 1]) {
+         temp = temp + books.get(i);
+         bookshelf.addBook(books.get(i));
+       } else {
+         System.out.println(temp);
+         temp = "";
+         bookshelf.nextShelf();
+         bookshelf.addBook(books.get(i));
+         curHeight = subProblemMatrix[subProblemMatrix.length - i - 1];
+       }
+    }
+    System.out.println(temp);
+    return  bookshelf;
   }
 }
