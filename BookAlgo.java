@@ -18,8 +18,9 @@ public class BookAlgo {
     subProblemMatrix = new int[this.books.size()];
     subProblemMatrixBooksPlaced = new int[this.books.size()];
     int heightUsed = solve();
-    System.out.println(heightUsed);
+    System.out.println("Height of chosen order: " + heightUsed);
     bookshelf = makeBookshelf();
+    System.out.println(bookshelf);
   }
 
   static void main() {
@@ -27,7 +28,7 @@ public class BookAlgo {
     List<Book> books = new ArrayList<Book>(5);
     books.add(new Book("1", "a", 1,1));
     books.add(new Book("2", "a", 3,1));
-    books.add(new Book("3", "a", 4,1));
+    books.add(new Book("3", "a", 4,2));
     books.add(new Book("4", "b", 1,1));
     new BookAlgo(books, 2);
   }
@@ -48,10 +49,9 @@ public class BookAlgo {
     for (int i = 0; i < subProblemMatrix.length; i++) {
       solveCell(i);
     }
-    System.out.println();
-    for (int i = 0; i < subProblemMatrix.length; i++) {
-      System.out.println("line: " + i + " subProbAnswer: " + subProblemMatrix[i]);
-    }
+//    for (int i = 0; i < subProblemMatrix.length; i++) {
+//      System.out.println("line: " + i + " subProbAnswer: " + subProblemMatrix[i]);
+//    }
     return subProblemMatrix[subProblemMatrix.length-1];
   }
 
@@ -89,20 +89,15 @@ public class BookAlgo {
 
   public Bookshelf makeBookshelf() {
     Bookshelf bookshelf = new Bookshelf();
-    String temp = ""; //TODO delete debug string
     int booksToPlace = 0;
     for (int i = 0; i < subProblemMatrix.length; i++) {
       if (booksToPlace == 0) {
         booksToPlace = subProblemMatrixBooksPlaced[subProblemMatrix.length - i - 1];
         bookshelf.nextShelf();
-        System.out.println(temp);
-        temp = "";
       }
-      temp = temp + books.get(i) + "; ";
       bookshelf.addBook(books.get(i));
       booksToPlace--;
     }
-    System.out.println(temp);
     return  bookshelf;
   }
 }
