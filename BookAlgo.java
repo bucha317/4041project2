@@ -11,6 +11,7 @@ public class BookAlgo {
   private int shelfWidth;
   private Bookshelf bookshelf;
   private int authorDiscount;
+  private boolean solved;
 
   public BookAlgo(List<Book> books, int shelfWidth, int authorDiscount) {
     Collections.sort(books); //Sorts list of books by author name //TODO maybe make own method that is more complicated and keeps order of author's appearnace?
@@ -22,28 +23,25 @@ public class BookAlgo {
     removeNotValidBooks(books, shelfWidth);
     subProblemMatrix = new int[this.books.size()];
     subProblemMatrixBooksPlaced = new int[this.books.size()];
-    int sortingScore = solve();
-    System.out.println("Score of chosen order: " + sortingScore);
-    bookshelf = makeBookshelf();
-    System.out.println(bookshelf);
+    solved = false;
   }
 
   static void main() {
-    //TODO make a main method elsehwere that makes random books
     List<Book> books = new ArrayList<Book>(5);
     books.add(new Book("1", "a", 1,1));
     books.add(new Book("2", "a", 3,1));
     books.add(new Book("3", "a", 4,1));
     books.add(new Book("4", "a", 1,1));
-//    books.add(new Book("2", "b", 1,1));
-    new BookAlgo(books, 2, 1);
+    BookAlgo bookAlgo = new BookAlgo(books, 2, 1);
+    bookAlgo.solve();
+    System.out.println(bookAlgo.makeBookshelf());
   }
 
   private void removeNotValidBooks(List<Book> books, int shelfWidth) {
     for (Book book : books) {
       if(0 < book.getWidth() && book.getWidth() <= shelfWidth && 0 < book.getHeight()) {
         this.books.add(book);
-        System.out.println(book);
+//        System.out.println(book);
       }
       else{
         unShelvedBooks.add(book);
@@ -55,13 +53,12 @@ public class BookAlgo {
     for (int i = 0; i < subProblemMatrix.length; i++) {
       solveCell(i);
     }
-//    for (int i = 0; i < subProblemMatrix.length; i++) {
-//      System.out.println("line: " + i + " subProbAnswer: " + subProblemMatrix[i]);
-//    }
-    return subProblemMatrix[subProblemMatrix.length-1];
+    solved = true;
+    int sortingScore = subProblemMatrix[subProblemMatrix.length-1];
+    System.out.println("Score of chosen order: " + sortingScore);
+    return sortingScore;
   }
 
-  //TODO add author stuff
   private int solveCell(int numBooksAfter) {
     if(numBooksAfter < 0) { //base case
       return 0;
@@ -104,6 +101,10 @@ public class BookAlgo {
   }
 
   public Bookshelf makeBookshelf() {
+    if(!solved) {
+      System.out.println("Tried to make bookshelf before solving."); //This should be an exception
+      return null;
+    }
     Bookshelf bookshelf = new Bookshelf();
     int booksToPlace = 0;
     for (int i = 0; i < subProblemMatrix.length; i++) {
