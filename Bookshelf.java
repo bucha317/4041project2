@@ -8,15 +8,30 @@ public class Bookshelf {
   private List<List<Book>> shelves;
   private int shelfID;
 
+  /**
+   * Constructor for Bookshelf.
+   */
   public Bookshelf() {
     shelves = new ArrayList<>();
     shelfID = -1; //Need to start by calling nextShelf
   }
 
+  /**
+   * Adds book to the bookshelf on the current shelf.
+   * Fails if nextShelf has not been run once.
+   *
+   * @param book book to add
+   */
   public void addBook(Book book) {
-    shelves.get(shelfID).add(book);
+    if(shelfID != -1) {
+      shelves.get(shelfID).add(book);
+    }
   }
 
+  /**
+   * Adds a new shelf to the bookshelf.
+   * Needs to be run once before adding a book.
+   */
   public void nextShelf(){
     shelfID++;
     shelves.add(new ArrayList<>());
@@ -36,6 +51,16 @@ public class Bookshelf {
     return out.toString();
   }
 
+  /**
+   * Writes the information of the bookshelf to the given file.
+   * The information is formatted with each line corresponding to 1 shelf,
+   * with shelf height written on the left, followed by the books on the shelf.
+   * Each book is written in the format: "title (height, width) by author", and are
+   * separated by commas. The first book in the input file is the first book on the bottom shelf.
+   * The total height of the bookshelf is on the last line.
+   *
+   * @param filename file to write to.
+   */
   public void writeToFile(String filename) {
     File file = new File(filename);
     try {

@@ -1,6 +1,4 @@
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 public class BookAlgo {
@@ -13,34 +11,35 @@ public class BookAlgo {
   private int authorDiscount;
   private boolean solved;
 
+  /**
+   * Algorithm for solving which books to place on which shelf.
+   *
+   * @param books list of books to place on bookshelf.
+   * @param shelfWidth width of each shelf.
+   * @param authorDiscount how much to subtract from score of shelf for
+   *                       consecutive books by the same author
+   */
   public BookAlgo(List<Book> books, int shelfWidth, int authorDiscount) {
     this.shelfWidth = shelfWidth;
     this.books = new ArrayList<Book>(books.size());
     unShelvedBooks = new ArrayList<Book>();
     this.authorDiscount = authorDiscount;
+    addValidBooks(books, shelfWidth);
 
-    removeNotValidBooks(books, shelfWidth);
     subProblemMatrix = new int[this.books.size()];
     subProblemMatrixBooksPlaced = new int[this.books.size()];
     solved = false;
   }
 
-  static void main() {
-    List<Book> books = new ArrayList<Book>(5);
-    books.add(new Book("1", "a", 1,1));
-    books.add(new Book("2", "a", 3,1));
-    books.add(new Book("3", "a", 4,1));
-    books.add(new Book("4", "a", 1,1));
-    BookAlgo bookAlgo = new BookAlgo(books, 2, 1);
-    bookAlgo.solve();
-    System.out.println(bookAlgo.makeBookshelf());
-  }
-
-  private void removeNotValidBooks(List<Book> books, int shelfWidth) {
+  /**
+   * Adds books that can fit on a shelf to the BookAlgo's list of books.
+   * @param books books that might be added.
+   * @param shelfWidth width of the shelf.
+   */
+  private void addValidBooks(List<Book> books, int shelfWidth) {
     for (Book book : books) {
       if(0 < book.getWidth() && book.getWidth() <= shelfWidth && 0 < book.getHeight()) {
         this.books.add(book);
-//        System.out.println(book);
       }
       else{
         unShelvedBooks.add(book);
@@ -48,6 +47,12 @@ public class BookAlgo {
     }
   }
 
+  /**
+   * Solves which books to place on which shelf, and returns score.
+   *  The score is (total height - total author discount), which it tries to minimize.
+   *
+   * @return total height - total author discount
+   */
   public int solve() {
     for (int i = 0; i < subProblemMatrix.length; i++) {
       solveCell(i);
@@ -99,6 +104,12 @@ public class BookAlgo {
     return score;
   }
 
+  /**
+   * If solve has been run, makes a bookshelf with the books placed
+   * according to the algorithm's choices that minimize the score.
+   *
+   * @return a bookshelf with books added to it in a way that minimizes score.
+   */
   public Bookshelf makeBookshelf() {
     if(!solved) {
       System.out.println("Tried to make bookshelf before solving."); //This should be an exception

@@ -19,14 +19,32 @@ public class BookGenerator {
       };
 
 
+  /**
+   * Constructor for BookGenerator.
+   */
   BookGenerator() {
     rand = new Random();
   }
 
+  /**
+   * Makes 30-50 books with height and width varying from 1-5.
+   *
+   * @return a list of books
+   */
   public List<Book> makeBooks() {
     return makeBooks(rand.nextInt(30,50), 1,5,1,5);
   }
 
+  /**
+   * Makes a list of books with given parameters.
+   *
+   * @param numberOfBooks number of books to make.
+   * @param minHeight     minimum book height
+   * @param maxHeight     maximum book height
+   * @param minWidth      minimum book width
+   * @param maxWidth      maximum book width
+   * @return              a list of books.
+   */
   public List<Book> makeBooks(int numberOfBooks, int minHeight, int maxHeight, int minWidth, int maxWidth) {
     List<Book> books = new ArrayList<>(numberOfBooks);
     int booksForAuthor = rand.nextInt(1, 10);
@@ -45,6 +63,16 @@ public class BookGenerator {
     return books;
   }
 
+  /**
+   * Makes a book with given author, and randomized name, width, and height
+   *
+   * @param author    author of book
+   * @param minHeight minimum book height
+   * @param maxHeight maximum book height
+   * @param minWidth  minimum book width
+   * @param maxWidth  maximum book width
+   * @return          a new book
+   */
   private Book makeBook(String author, int minHeight, int maxHeight, int minWidth, int maxWidth) {
     return new Book(
         bookNames[rand.nextInt(bookNames.length)] + " " + bookNames[rand.nextInt(bookNames.length)],
@@ -54,6 +82,13 @@ public class BookGenerator {
     );
   }
 
+  /**
+   * Makes a list of books from a file containing book information
+   *
+   * @param fileName                name of file with book information.
+   * @return                        list of books.
+   * @throws FileNotFoundException  if file doesn't exist.
+   */
   public List<Book> makeBooks(String fileName) throws FileNotFoundException {
     Scanner scanner = new Scanner(new File(fileName));
     List<Book> books = new ArrayList<>();
@@ -67,11 +102,18 @@ public class BookGenerator {
     return books;
   }
 
-  public void makeBookFile(String fileName, List<Book> books) {
+  /**
+   * Makes a file containing book information of a list of books, if it doesn't exist.
+   *
+   * @param fileName  name of file to write to
+   * @param books     list of books to write to file
+   * @return          true if a new file was created, false nothing done
+   */
+  public boolean makeBookFile(String fileName, List<Book> books) {
     File file = new File(fileName);
     try {
       if (file.exists()) {
-        return;
+        return false;
       }
       file.createNewFile();
       FileWriter fileWriter = new FileWriter(file);
@@ -89,9 +131,16 @@ public class BookGenerator {
     } catch (IOException e) {
       throw new RuntimeException(e);
     }
+    return true;
   }
 
-  public void makeBookFile(String fileName) {
-    makeBookFile(fileName, makeBooks());
+  /**
+   * Makes a file containing book information of a new list of books, if it doesn't exist.
+   *
+   * @param fileName  name of file to write to
+   * @return          true if a new file was created, false nothing done
+   */
+  public boolean makeBookFile(String fileName) {
+    return makeBookFile(fileName, makeBooks());
   }
 }

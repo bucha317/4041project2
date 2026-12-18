@@ -5,6 +5,14 @@ public class Book implements Comparable<Book>{
   private int height;
   private int width;
 
+  /**
+   * Constructor for Book.
+   *
+   * @param name book title
+   * @param author book author
+   * @param height height of book
+   * @param width width of book
+   */
   public Book(String name, String author, int height, int width) {
     this.name = name;
     this.author = author;
@@ -64,6 +72,11 @@ public class Book implements Comparable<Book>{
     }
   }
 
+  /**
+   * Provides extra height and width info compared to toString.
+   *
+   * @return string formated as: "name (height,width) author"
+   */
   public String getExtraStringInfo() {
     return name + " (" + height + "," + width + ") by " + author;
   }
