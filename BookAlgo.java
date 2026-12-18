@@ -14,7 +14,6 @@ public class BookAlgo {
   private boolean solved;
 
   public BookAlgo(List<Book> books, int shelfWidth, int authorDiscount) {
-    Collections.sort(books); //Sorts list of books by author name //TODO maybe make own method that is more complicated and keeps order of author's appearnace?
     this.shelfWidth = shelfWidth;
     this.books = new ArrayList<Book>(books.size());
     unShelvedBooks = new ArrayList<Book>();

@@ -9,7 +9,7 @@ import java.util.Scanner;
 
 public class BookGenerator {
   private Random rand;
-  private static final String[] authors = {"Alice", "Bob", "Carol", "Dan", "Erin", "Frank"}; //TODO get more authors. add last names?
+  private static final String[] authors = {"Alice", "Bob", "Carol", "Dan", "Erin", "Frank"};
   private static final String[] bookNames =
       {"The", "Final", "Sting", "Winter", "Window", "A", "Spring", "Judgment", "Summer", "Fall",
       "Birds", "Hero", "Path", "Night", "Amazing", "Apprentice", "Wind", "Golden", "Eyes", "Jewel",
@@ -29,11 +29,11 @@ public class BookGenerator {
 
   public List<Book> makeBooks(int numberOfBooks, int minHeight, int maxHeight, int minWidth, int maxWidth) {
     List<Book> books = new ArrayList<>(numberOfBooks);
-    int booksForAuthor = rand.nextInt(1, numberOfBooks / authors.length + 2);
+    int booksForAuthor = rand.nextInt(1, 10);
     int authorNum = 0;
     for (int i = 0; i < numberOfBooks; i++) {
       if(booksForAuthor == 0) {
-        booksForAuthor = rand.nextInt(1, numberOfBooks / authors.length +2);
+        booksForAuthor = rand.nextInt(1, 10);
         authorNum++;
         if(authorNum == authors.length) {
           authorNum = 0;
